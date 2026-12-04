@@ -36,17 +36,32 @@ class ContextMenuWidget<T> extends StatelessWidget {
             child: OverlayPortal(
               controller: state.overlayController,
               overlayChildBuilder: state.submenuBuilder,
-              child: CallbackShortcuts(
-                bindings: defaultMenuShortcuts(context, state)
-                  ..addAll(state.shortcuts),
-                child: FocusScope(
-                  autofocus: true,
-                  node: state.focusScopeNode,
-                  child: Opacity(
-                    opacity: state.isPositionVerified ? 1.0 : 0.0,
-                    child: ContextMenuWidgetView<T>(
-                      menu: state.menu,
-                      spawnAnchor: state.spawnAnchor,
+              // Attaches the menu's focus under the widget that opened it, so
+              // that widget keeps focus (and, for a SelectionArea, its
+              // selection) while the menu is open.
+              child: Focus(
+                parentNode: state.focusParent,
+                canRequestFocus: false,
+                skipTraversal: true,
+                includeSemantics: false,
+                // On the web a SelectionArea drops its selection when a tap
+                // lands outside it; taps on the menu count as inside, like
+                // Flutter's own selection toolbar.
+                child: TapRegion(
+                  groupId: SelectableRegion,
+                  child: CallbackShortcuts(
+                    bindings: defaultMenuShortcuts(context, state)
+                      ..addAll(state.shortcuts),
+                    child: FocusScope(
+                      autofocus: true,
+                      node: state.focusScopeNode,
+                      child: Opacity(
+                        opacity: state.isPositionVerified ? 1.0 : 0.0,
+                        child: ContextMenuWidgetView<T>(
+                          menu: state.menu,
+                          spawnAnchor: state.spawnAnchor,
+                        ),
+                      ),
                     ),
                   ),
                 ),

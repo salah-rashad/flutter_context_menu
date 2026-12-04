@@ -210,6 +210,29 @@
       }
       ```
 
+### Selectable text
+
+To show the menu over selectable text, put the `ContextMenuRegion` **inside** the `SelectionArea`.
+A `SelectionArea` (or `SelectableText`) handles right-clicks itself, so a region wrapped around it
+never sees them. Turn off Flutter's own selection toolbar so only one menu shows. The selection
+stays highlighted while the menu is open:
+
+```dart
+SelectionArea(
+  contextMenuBuilder: (context, state) => const SizedBox.shrink(),
+  onSelectionChanged: (content) => selectedText = content?.plainText ?? '',
+  child: ContextMenuRegion<String>(
+    contextMenu: ContextMenu(
+      entries: const [MenuItem(label: Text('Copy'), value: 'copy')],
+    ),
+    onItemSelected: (value) {
+      if (value == 'copy') Clipboard.setData(ClipboardData(text: selectedText));
+    },
+    child: const Text('Select me, then right-click the selection'),
+  ),
+)
+```
+
 ## Customization
 
 > **Theme**: By default, the context menu and its items uses the `MaterialApp`'s theme data for
