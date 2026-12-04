@@ -1,3 +1,11 @@
+## Unreleased
+
+### Fixed
+
+- **Text Selection**: Opening the menu over a `SelectionArea` no longer clears the selection. The
+  menu's focus now stays under the widget that opened it, and focus returns to that widget when the
+  menu closes. Keyboard navigation is unchanged (Fixes #48)
+
 ## v0.4.3
 
 ### Fixed

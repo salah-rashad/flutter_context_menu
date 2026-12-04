@@ -49,10 +49,20 @@ class ContextMenuState<T> extends ChangeNotifier {
 
   final ValueChanged<T?>? onItemSelected;
 
+  /// The focus node the menu's focus scope is attached under.
+  ///
+  /// This is the focus node around the widget that opened the menu, so that
+  /// widget keeps focus while the menu is open. For example, a `SelectionArea`
+  /// clears its selection when it loses focus.
+  ///
+  /// When null, the menu's focus scope is attached under the menu route.
+  final FocusNode? focusParent;
+
   ContextMenuState({
     required this.menu,
     this.parentItem,
     this.onItemSelected,
+    this.focusParent,
   })  : _parentItemRect = null,
         _isSubmenu = false,
         selfClose = null,
@@ -65,6 +75,7 @@ class ContextMenuState<T> extends ChangeNotifier {
     AlignmentGeometry? spawnAnchor,
     Rect? parentItemRect,
     this.onItemSelected,
+    this.focusParent,
   })  : _spawnAnchor = spawnAnchor ?? AlignmentDirectional.topStart,
         _parentItemRect = parentItemRect,
         _isSubmenu = true;
@@ -166,6 +177,7 @@ class ContextMenuState<T> extends ChangeNotifier {
         selfClose: closeSubmenu,
         parentItem: parent,
         onItemSelected: onItemSelected,
+        focusParent: focusParent,
       );
 
       return ContextMenuWidget<T>(menuState: subMenuState);
