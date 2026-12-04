@@ -1,4 +1,4 @@
-## Unreleased
+## v0.4.4
 
 ### Fixed
 
