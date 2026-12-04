@@ -1,5 +1,4 @@
 import 'package:example/pages/menu_items.dart';
-import 'package:example/pages/selection_repro_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_context_menu/flutter_context_menu.dart';
 
@@ -47,17 +46,6 @@ class DemoPage extends StatelessWidget {
       appBar: AppBar(
         // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text("Flutter Context Menu Demo"),
-        actions: [
-          TextButton.icon(
-            icon: const Icon(Icons.text_fields_rounded),
-            label: const Text("Issue #48 repro"),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const SelectionReproPage(),
-              ),
-            ),
-          ),
-        ],
       ),
       body: GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
