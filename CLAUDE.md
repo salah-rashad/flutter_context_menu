@@ -27,7 +27,7 @@ dart format .
 cd example && flutter run
 ```
 
-There are no unit tests for the package itself. The only test is a smoke test in `example/test/`.
+Package tests live in `test/`. Web-only tests are skipped by plain `flutter test`; run them with `flutter test --platform chrome`. There is also a smoke test in `example/test/`.
 
 ## Lint Rules
 

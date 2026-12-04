@@ -50,17 +50,28 @@ class ContextMenuRegion<T> extends StatefulWidget {
 }
 
 class _ContextMenuRegionState<T> extends State<ContextMenuRegion<T>> {
+  /// The browser's context menu is a global setting, so it is shared by all
+  /// mounted regions (static fields are shared across type arguments).
+  static int _mountedRegions = 0;
+
+  /// Whether the regions disabled the browser's menu, and so must restore it.
+  /// Stays false if the app had already disabled it itself.
+  static bool _disabledByRegions = false;
+
   @override
   void initState() {
-    if (kIsWeb) {
-      BrowserContextMenu.disableContextMenu();
-    }
     super.initState();
+    if (kIsWeb && _mountedRegions++ == 0) {
+      _disabledByRegions = BrowserContextMenu.enabled;
+      if (_disabledByRegions) {
+        BrowserContextMenu.disableContextMenu();
+      }
+    }
   }
 
   @override
   void dispose() {
-    if (kIsWeb) {
+    if (kIsWeb && --_mountedRegions == 0 && _disabledByRegions) {
       BrowserContextMenu.enableContextMenu();
     }
     super.dispose();
