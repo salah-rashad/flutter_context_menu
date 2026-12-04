@@ -1,3 +1,11 @@
+## v0.4.3
+
+### Fixed
+
+- **Web Context Menu**: Disposing one `ContextMenuRegion` no longer restores the browser's context
+  menu while other regions are still mounted. A browser menu the app disabled itself now stays
+  disabled (Fixes #59)
+
 ## v0.4.2
 
 ### Fixed
